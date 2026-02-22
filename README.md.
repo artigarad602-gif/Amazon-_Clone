@@ -1,0 +1,23 @@
+Project Name:
+
+    Amazon Clone E-commerce Website
+
+Description:
+
+     This project is an Amazon Clone E-commerce website developed to replicate the core features of an online shopping platform.
+     It allows users to browse products, register, login, and manage their shopping cart.   The main aim of this project was to
+     understand real-world e-commerce website development and backend integration.
+
+Features:
+
+   • User registration and login
+   • Product listing and product details
+   • Add to cart and remove from cart
+   • Basic order processing
+   • Responsive and user-friendly design
+
+Technologies Used:
+
+     Frontend: HTML, CSS
+     Backend: PHP
+     Database: MySQL
