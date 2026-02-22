@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .checkout-container {
+      display: flex;
+      gap: 30px;
+      margin: 30px;
+    }
+    .order-summary, .checkout-form {
+      flex: 1;
+      background: #fff;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+    h2 {
+      margin-bottom: 15px;
+    }
+    .form-group {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      margin-top: 15px;
+      background-color: #ffd814;
+      border: none;
+      padding: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 6px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">
+      <img src="./amazon_logo.png" width="100" alt="">
+    </a>
+    <h3>Checkout</h3>
+  </nav>
+
+  <div class="checkout-container">
+    <!-- LEFT: Order Summary -->
+    <div class="order-summary">
+      <h2>Order Summary</h2>
+      <div id="order-items"></div>
+      <hr>
+      <p><b>Subtotal:</b> $<span id="order-subtotal">0.00</span></p>
+    </div>
+
+    <!-- RIGHT: Checkout Form -->
+    <div class="checkout-form">
+      <h2>Shipping Information</h2>
+      <form id="checkoutForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" required>
+        </div>
+        <div class="form-group">
+          <label for="address">Address</label>
+          <textarea id="address" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="payment">Payment Method</label>
+          <select id="payment" required>
+            <option value="card">Credit / Debit Card</option>
+            <option value="cod">Cash on Delivery</option>
+            <option value="upi">UPI</option>
+          </select>
+        </div>
+        <button type="submit">Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function getCart() {
+      let cart = localStorage.getItem("cart");
+      return cart ? JSON.parse(cart) : [];
+    }
+
+    function renderOrderSummary() {
+      let cart = getCart();
+      let container = document.getElementById("order-items");
+      let subtotal = 0;
+      container.innerHTML = "";
+
+      if (cart.length === 0) {
+        container.innerHTML = "<p>No items in cart.</p>";
+        return;
+      }
+
+      cart.forEach(item => {
+        subtotal += item.price * item.qty;
+        container.innerHTML += `
+          <p>${item.title} (x${item.qty}) - $${(item.price * item.qty).toFixed(2)}</p>
+        `;
+      });
+
+      document.getElementById("order-subtotal").innerText = subtotal.toFixed(2);
+    }
+
+    renderOrderSummary();
+
+    // Handle form submission
+    document.getElementById("checkoutForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("✅ Order placed successfully!");
+      localStorage.removeItem("cart"); // clear cart after checkout
+      window.location.href = "index.html"; // redirect home
+    });
+  </script>
+</body>
+</html>

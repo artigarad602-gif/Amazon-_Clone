@@ -1,0 +1,63 @@
+2025-10-05 08:33:52 - POST: Array
+(
+    [full_name] => John Doe
+    [address_line1] => 123 Test Street
+    [city] => Test City
+    [phone] => 123-456-7890
+    [card_number] => 4111111111111111
+    [payment_method] => card
+    [product_id] => 1
+    [quantity] => 1
+    [direct_purchase] => 1
+    [test_mode] => true
+)
+
+2025-10-05 08:33:52 - SESSION: Array
+(
+    [user_id] => 1246
+    [user_name] => taibai
+    [error] => Please fill in all required fields
+)
+
+2025-10-05 08:34:42 - POST: Array
+(
+    [full_name] => John Doe
+    [address_line1] => 123 Test Street
+    [city] => Test City
+    [phone] => 123-456-7890
+    [card_number] => 4111111111111111
+    [payment_method] => card
+    [product_id] => 1
+    [quantity] => 1
+    [direct_purchase] => 1
+    [test_mode] => true
+)
+
+2025-10-05 08:34:42 - SESSION: Array
+(
+    [user_id] => 1246
+    [user_name] => taibai
+    [error] => Please fill in all required fields
+)
+
+2025-10-05 08:34:48 - POST: Array
+(
+    [full_name] => John Doe
+    [address_line1] => 123 Test Street
+    [city] => Test City
+    [phone] => 123-456-7890
+    [card_number] => 4111111111111111
+    [payment_method] => card
+    [product_id] => 1
+    [quantity] => 1
+    [direct_purchase] => 1
+    [test_mode] => true
+)
+
+2025-10-05 08:34:48 - SESSION: Array
+(
+    [user_id] => 1246
+    [user_name] => taibai
+    [error] => Please fill in all required fields
+)
+
